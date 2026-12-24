@@ -15,6 +15,7 @@ interconnected hardware and software systems.
 |---|---|---|
 | SERAPH-IX | RF / computing / communications platform | 🟡 Development |
 | VOLT-IX | Independent power platform | 🟡 Development |
+| Antenna system (name TBD) | Adjustable multi-band antenna set | ⚪ Planned |
 
 ---
 
@@ -71,19 +72,19 @@ interconnected hardware and software systems.
 
 ### Energy Storage
 - [x] LiFePO4 chemistry selected
-- [ ] Cell selection
-- [ ] Cell arrangement
-- [ ] Capacity calculation
+- [x] Cell selection — EVE LF50K, 3.2 V, 50 Ah
+- [x] Cell arrangement — 5S1P, 16 V nominal
+- [x] Capacity calculation — 800 Wh nominal
 
 ### Battery Management
-- [ ] 4S BMS selection
+- [x] BMS selection — JK B1A8S10PR (4S–8S), to be configured for 5S
 - [ ] Cell protection
 - [ ] Balancing
 - [ ] Over-current protection
 - [ ] Temperature monitoring
 
 ### Charging
-- [ ] Charger architecture
+- [ ] Charger architecture — HOTA T8 Ultra ordered; 5S LiFe profile to be validated
 - [ ] Charging connector
 - [ ] Charge protection
 - [ ] Charge-state indication
@@ -91,7 +92,8 @@ interconnected hardware and software systems.
 ### Power Distribution
 - [ ] Main output connector
 - [ ] Fuse / protection architecture
-- [ ] DC output stage
+- [ ] DC output stage — SERAPH-IX rail
+- [ ] USB-C PD output — candidate: Coolgear CG-PD110DS-PCBA (65 W + 45 W)
 - [ ] SERAPH-IX interface
 
 ### Mechanical
