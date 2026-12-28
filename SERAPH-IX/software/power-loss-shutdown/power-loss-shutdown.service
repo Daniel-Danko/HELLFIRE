@@ -1,0 +1,11 @@
+[Unit]
+Description=Shut SERAPH-IX down when main power stays off
+After=x735-pwr.service
+
+[Service]
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /usr/local/bin/power_loss_shutdown.py --minutes 45
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

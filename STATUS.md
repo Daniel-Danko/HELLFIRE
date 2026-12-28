@@ -52,9 +52,13 @@ interconnected hardware and software systems.
 - [ ] PTT integration
 
 ### Power
-- [ ] Power input architecture
+- [x] Power input architecture — XT60, 12.5–18.25 V from VOLT-IX, internal step-down to 5 V
 - [ ] Protection
-- [ ] DC distribution
+- [ ] DC distribution — step-down module, 5 V / 10 A target
+- [x] Pi power board — Geekworm X735 V3.0
+- [x] Backup supply selection — UPS board L1-M-3P-D, 2 × 18650
+- [ ] Backup supply switchover test
+- [ ] Shutdown on power loss — script written, not tested on hardware
 - [ ] SERAPH-IX ↔ VOLT-IX interface
 
 ### Mechanical
@@ -90,10 +94,10 @@ interconnected hardware and software systems.
 - [ ] Charge-state indication
 
 ### Power Distribution
-- [ ] Main output connector
+- [x] Main output connector — one XT60, pack voltage
 - [ ] Fuse / protection architecture
-- [ ] DC output stage — SERAPH-IX rail
-- [ ] USB-C PD output — candidate: Coolgear CG-PD110DS-PCBA (65 W + 45 W)
+- [ ] DC output stage — fused pack voltage to SERAPH-IX or PD module, one at a time
+- [ ] USB-C PD module, fed over XT60 — candidate: Coolgear CG-PD110DS-PCBA (65 W + 45 W)
 - [ ] SERAPH-IX interface
 
 ### Mechanical
