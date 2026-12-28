@@ -12,6 +12,7 @@ RF, computing and communications platform. It runs from VOLT-IX in the field or 
 | Radio | HackRF One | Selected |
 | Pi power board | Geekworm X735 V3.0 | Selected |
 | Backup supply | UPS board L1-M-3P-D, 2 × 18650 in parallel | Bought; confirm it is the 5 V version |
+| Power management module | Custom, with input fuse and 5 V overvoltage protection | Built, not tested |
 | Main step-down | 12.5–18.25 V in, 5 V / 10 A out | Not selected |
 | Enclosure | Pelican IM2300 | Selected |
 
@@ -44,7 +45,6 @@ The UPS board keeps the Pi and HackRF running while the XT60 is moved between VO
 - Use two 18650 cells of the same model, matched to within 0.05 V, and check their direction before fitting them.
 - The X735 needs 4.75–5.25 V at its USB-C input under full load.
 - The mains supply must output a voltage inside the 12.5–18.25 V range, for example 15 V at about 75 W.
-- The main step-down needs overvoltage protection on its output.
 
 ## GPIO use
 
@@ -76,8 +76,10 @@ For a manual shutdown use `x735off`. The normal Linux command leaves the X735 po
 
 ## Open items
 
-- Select the 5 V step-down and its overvoltage protection
-- Input fuse and reverse-polarity protection
+- Select the 5 V step-down
+- Document the power management module: position in the power chain, ratings and schematic
+- Test the module, including its overvoltage cut-off, before connecting the Pi
+- Reverse-polarity protection
 - Test the switchover under full load; `vcgencmd get_throttled` should return `0x0`
 - Shielding and filtering of the switching converters
 - RF front-end, filtering and antenna system

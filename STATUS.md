@@ -53,7 +53,8 @@ interconnected hardware and software systems.
 
 ### Power
 - [x] Power input architecture — XT60, 12.5–18.25 V from VOLT-IX, internal step-down to 5 V
-- [ ] Protection
+- [x] Power management module — custom, built, not yet tested
+- [ ] Protection — input fuse and 5 V overvoltage built; reverse polarity open
 - [ ] DC distribution — step-down module, 5 V / 10 A target
 - [x] Pi power board — Geekworm X735 V3.0
 - [x] Backup supply selection — UPS board L1-M-3P-D, 2 × 18650
@@ -81,17 +82,21 @@ interconnected hardware and software systems.
 - [x] Capacity calculation — 800 Wh nominal
 
 ### Battery Management
-- [x] BMS selection — JK B1A8S10PR (4S–8S), to be configured for 5S
-- [ ] Cell protection
-- [ ] Balancing
-- [ ] Over-current protection
-- [ ] Temperature monitoring
+Built, not yet tested.
+
+- [x] BMS selection — JK B1A8S10PR (4S–8S), 5S pack
+- [x] Cell protection
+- [x] Balancing
+- [x] Over-current protection
+- [x] Temperature monitoring
 
 ### Charging
-- [ ] Charger architecture — HOTA T8 Ultra ordered; 5S LiFe profile to be validated
-- [ ] Charging connector
-- [ ] Charge protection
-- [ ] Charge-state indication
+Built, not yet tested.
+
+- [x] Charger architecture — HOTA T8 Ultra
+- [x] Charging connector — same XT60 as the output
+- [x] Charge protection
+- [x] Charge-state indication
 
 ### Power Distribution
 - [x] Main output connector — one XT60, pack voltage
