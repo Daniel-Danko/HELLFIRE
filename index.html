@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HELLFIRE — modular field engineering platform</title>
+<meta name="description" content="HELLFIRE: a modular field engineering platform built from two cased systems, SERAPH-IX (RF, computing, communications) and VOLT-IX (power). Live build status.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --od:#3b4030;      /* olive drab: the page, like a case wall */
+  --od-deep:#2c3024;
+  --plate:#c9ccc8;   /* anodised aluminium data plate */
+  --plate-edge:#a4a8a3;
+  --ink:#1c1e1a;
+  --red:#b3261e;     /* HELLFIRE marking */
+  --amber:#e0a526;   /* development */
+  --pale:#e6e8e1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--od);color:var(--pale);font-family:Barlow,"Helvetica Neue",Arial,sans-serif;
+  font-size:1.0625rem;line-height:1.55;font-variant-numeric:tabular-nums}
+a{color:#f1c76a}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+
+/* data plate */
+.plate{position:relative;background:linear-gradient(180deg,#d4d7d3,var(--plate) 60%,#bcc0bb);color:var(--ink);
+  border:1px solid var(--plate-edge);border-radius:6px;margin:3.5rem auto 0;padding:2.2rem 2.6rem 2rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 var(--od-deep)}
+.rivet{position:absolute;width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#f2f3f1,#8d918c 70%);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.r1{top:12px;left:12px}.r2{top:12px;right:12px}.r3{bottom:12px;left:12px}.r4{bottom:12px;right:12px}
+.mark{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;color:var(--red);
+  font-size:clamp(3.4rem,11vw,7.5rem);line-height:.95;letter-spacing:.04em;margin:0}
+.what{font-size:1.25rem;max-width:36rem;margin:.8rem 0 1.6rem;line-height:1.4}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin:0}
+.fields div{padding:.6rem 1rem .5rem 0}
+.fields div+div{border-left:1px solid #8f938e;padding-left:1rem}
+.fields dt{font-family:"Barlow Condensed",sans-serif;font-weight:500;font-size:.9rem;color:#4a4e48}
+.fields dd{margin:0;font-weight:600;font-size:1.05rem}
+
+/* the two cases */
+h2{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:1.6rem;margin:3.5rem 0 1rem;color:var(--pale)}
+.intro{max-width:40rem;color:#cfd3c6}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.case{background:var(--od-deep);border:1px solid #535942;border-radius:10px 10px 4px 4px;padding:1.6rem 1.6rem 1.2rem;
+  position:relative}
+.case::before{content:"";position:absolute;left:18%;right:18%;top:-9px;height:9px;border:3px solid #535942;border-bottom:0;border-radius:8px 8px 0 0}
+.case h3{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:2.4rem;margin:0;letter-spacing:.03em;color:var(--pale);line-height:1}
+.role{margin:.3rem 0 .2rem;color:#cfd3c6}
+.box{margin:0 0 1rem;font-size:.95rem;color:#a9ae9c}
+.total{display:flex;align-items:baseline;gap:.6rem;margin:.6rem 0 1rem}
+.total b{font-family:"Barlow Condensed",sans-serif;font-size:2.6rem;line-height:1;color:var(--amber)}
+.total span{color:#cfd3c6}
+.bar{height:8px;background:#4a4f3c;border-radius:1px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber)}
+.groups{margin:0;padding:0;list-style:none}
+details{border-top:1px solid #4d5340}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:.65rem 0 .7rem}
+summary::-webkit-details-marker{display:none}
+summary .name{font-weight:600}
+summary .count{color:#cfd3c6;font-size:.95rem}
+summary .bar{grid-column:1/-1}
+summary .name::before{content:"+";display:inline-block;width:1.1rem;color:var(--amber)}
+details[open] summary .name::before{content:"–"}
+.items{list-style:none;margin:0 0 .8rem;padding:0 0 0 1.1rem}
+.items li{padding:.15rem 0 .15rem 1.6rem;position:relative;color:#cfd3c6}
+.items li::before{content:"";position:absolute;left:0;top:.5rem;width:.8rem;height:.8rem;border:1.5px solid #8a907a;border-radius:2px}
+.items li.done{color:var(--pale)}
+.items li.done::before{background:var(--amber);border-color:var(--amber)}
+.items li.done::after{content:"";position:absolute;left:.27rem;top:.62rem;width:.28rem;height:.5rem;border:solid var(--od-deep);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* cable between the cases */
+.link{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;margin:1.4rem 0 0;color:#cfd3c6}
+.link hr{border:0;border-top:2px dashed #6d7458;margin:0}
+
+.program{max-width:40rem}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;padding:0;list-style:none;font-size:.95rem;color:#cfd3c6}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.4rem;vertical-align:-.05rem}
+.source{font-size:.92rem;color:#a9ae9c;margin-top:2.5rem}
+footer{border-top:1px solid #535942;margin-top:4rem;padding:1.6rem 0 3rem;font-size:.95rem;color:#a9ae9c}
+footer p{margin:.25rem 0}
+
+@media (max-width:760px){
+  .plate{padding:2rem 1.4rem 1.6rem;margin-top:2rem}
+  .fields{grid-template-columns:1fr}
+  .fields div+div{border-left:0;border-top:1px solid #8f938e;padding-left:0}
+  .cases{grid-template-columns:1fr;gap:2.2rem}
+  .link{display:none}
+}
+@media (prefers-reduced-motion:no-preference){ .bar i{transition:width .6s ease-out} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="plate">
+  <span class="rivet r1"></span><span class="rivet r2"></span><span class="rivet r3"></span><span class="rivet r4"></span>
+  <h1 class="mark">HELLFIRE</h1>
+  <p class="what">A modular field engineering platform: radio, computing, communications and power, built into rugged cases that work alone or together.</p>
+  <dl class="fields">
+    <div><dt>Revision</dt><dd id="rev">R0</dd></div>
+    <div><dt>Phase</dt><dd id="phase">System architecture and prototype development</dd></div>
+    <div><dt>Build progress</dt><dd id="overall">–</dd></div>
+  </dl>
+</header>
+
+<main>
+  <h2>Two cases</h2>
+  <p class="intro">HELLFIRE is split into two independent systems. SERAPH-IX does the radio and computing work; VOLT-IX powers it in the field. The progress below is read live from the project's status file.</p>
+
+  <div class="cases" id="cases"></div>
+  <div class="link" aria-hidden="true"><hr><span>DC power link, SERAPH-IX ↔ VOLT-IX</span><hr></div>
+
+  <section class="program">
+    <h2>Program</h2>
+    <p class="intro">Conventions and standards that both systems will follow.</p>
+    <div id="program"></div>
+  </section>
+
+  <section>
+    <h2>Status legend</h2>
+    <ul class="legend">
+      <li><span class="dot" style="background:#3fa34d"></span>Operational: tested and functioning</li>
+      <li><span class="dot" style="background:#3b7dd8"></span>Validated: design completed and experimentally validated</li>
+      <li><span class="dot" style="background:var(--amber)"></span>Development: being designed or built</li>
+      <li><span class="dot" style="background:#e07b26"></span>Prototype: physical prototype awaiting validation</li>
+      <li><span class="dot" style="background:var(--red)"></span>Blocked</li>
+      <li><span class="dot" style="background:#d9dbd5"></span>Planned: not started</li>
+    </ul>
+  </section>
+
+  <p class="source" id="source">Status from STATUS.md in the repository.</p>
+</main>
+
+<footer>
+  <p>Repository: <a href="https://github.com/Daniel-Danko/HELLFIRE">github.com/Daniel-Danko/HELLFIRE</a></p>
+  <p>Daniel Danko</p>
+</footer>
+</div>
+
+<!-- Copy of STATUS.md, used only if GitHub cannot be reached -->
+<script type="text/plain" id="fallback">
+# SERAPH-IX
+### Core Computing
+- [x] Raspberry Pi 4B selected
+- [ ] Operating system configuration
+- [ ] Software architecture
+- [ ] Application environment
+- [ ] Network configuration
+### RF / SDR
+- [x] HackRF One selected
+- [ ] RF architecture finalized
+- [ ] Antenna architecture
+- [ ] RF front-end
+- [ ] Filtering
+- [ ] RF measurement and validation
+### Operator Interface
+- [ ] Display
+- [ ] Keyboard
+- [ ] PTT control
+- [ ] Volume control
+- [ ] Rotary encoder
+- [ ] Audio interface
+### Audio
+- [ ] Speaker
+- [ ] Microphone
+- [ ] Amplification
+- [ ] Audio routing
+- [ ] PTT integration
+### Power
+- [ ] Power input architecture
+- [ ] Protection
+- [ ] DC distribution
+- [ ] SERAPH-IX ↔ VOLT-IX interface
+### Mechanical
+- [x] Pelican IM2300 selected
+- [ ] Internal mounting architecture
+- [ ] Electronics mounting plate
+- [ ] Connector panel
+- [ ] Thermal management
+- [ ] Cable management
+- [ ] Final enclosure layout
+# VOLT-IX
+### Energy Storage
+- [x] LiFePO4 chemistry selected
+- [ ] Cell selection
+- [ ] Cell arrangement
+- [ ] Capacity calculation
+### Battery Management
+- [ ] 4S BMS selection
+- [ ] Cell protection
+- [ ] Balancing
+- [ ] Over-current protection
+- [ ] Temperature monitoring
+### Charging
+- [ ] Charger architecture
+- [ ] Charging connector
+- [ ] Charge protection
+- [ ] Charge-state indication
+### Power Distribution
+- [ ] Main output connector
+- [ ] Fuse / protection architecture
+- [ ] DC output stage
+- [ ] SERAPH-IX interface
+### Mechanical
+- [x] Pelican 1300 selected
+- [ ] Cell mounting
+- [ ] BMS mounting
+- [ ] Internal wiring
+- [ ] Service access
+- [ ] Final enclosure layout
+# Program-Level Tasks
+- [ ] Define HELLFIRE system architecture
+- [ ] Define subsystem interfaces
+- [ ] Establish engineering naming convention
+- [ ] Establish revision-control convention
+- [ ] Establish BOM convention
+- [ ] Establish electrical documentation standard
+- [ ] Establish mechanical drawing standard
+- [ ] Establish software architecture
+- [ ] Establish test procedures
+- [ ] Establish safety documentation
+# Revision Status
+| System | Current Revision | Status |
+|---|---|---|
+| HELLFIRE | R0 | Architecture |
+</script>
+
+<script>
+(function(){
+  var REPO='Daniel-Danko/HELLFIRE';
+  var ROLES={'SERAPH-IX':['RF, computing and communications','Pelican IM2300 case, Raspberry Pi 4B, HackRF One'],
+             'VOLT-IX':['Independent power','Pelican 1300 case, LiFePO4 cells in 4S']};
+
+  function parse(md){
+    var sys={}, order=[], cur=null, grp=null, rev=null;
+    md.split(/\r?\n/).forEach(function(line){
+      var h1=line.match(/^#\s+(.+?)\s*$/), h3=line.match(/^###\s+(.+?)\s*$/), it=line.match(/^\s*-\s+\[( |x|X)\]\s+(.+)$/);
+      var rv=line.match(/^\|\s*HELLFIRE\s*\|\s*(R\d+)\s*\|/);
+      if(rv) rev=rv[1];
+      if(h1){cur=h1[1].replace(/\s+—.*$/,''); grp=null; if(!sys[cur]){sys[cur]=[];order.push(cur);} return;}
+      if(h3&&cur){grp={name:h3[1],items:[]}; sys[cur].push(grp); return;}
+      if(it&&cur){ if(!grp){grp={name:'',items:[]}; sys[cur].push(grp);} grp.items.push({done:it[1].toLowerCase()==='x',text:it[2]}); }
+    });
+    return {sys:sys,order:order,rev:rev};
+  }
+  function count(groups){var d=0,n=0;groups.forEach(function(g){g.items.forEach(function(i){n++; if(i.done)d++;});});return [d,n];}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function bar(d,n){return '<div class="bar" role="img" aria-label="'+d+' of '+n+' done"><i style="width:'+(n?100*d/n:0).toFixed(1)+'%"></i></div>';}
+  function groupHTML(g){
+    var c=count([g]);
+    return '<details><summary><span class="name">'+esc(g.name||'Tasks')+'</span><span class="count">'+c[0]+' of '+c[1]+'</span>'+bar(c[0],c[1])+'</summary>'+
+      '<ul class="items">'+g.items.map(function(i){return '<li class="'+(i.done?'done':'')+'">'+esc(i.text)+'</li>';}).join('')+'</ul></details>';
+  }
+  function render(p){
+    var html='', all=[0,0];
+    ['SERAPH-IX','VOLT-IX'].concat(p.order.filter(function(k){return /-IX$/.test(k)&&k!=='SERAPH-IX'&&k!=='VOLT-IX';})).forEach(function(k){
+      var g=p.sys[k]; if(!g) return; var c=count(g); all[0]+=c[0]; all[1]+=c[1];
+      var role=ROLES[k]||['',''];
+      html+='<article class="case"><h3>'+esc(k)+'</h3><p class="role">'+role[0]+'</p><p class="box">'+role[1]+'</p>'+
+        '<div class="total"><b>'+c[0]+'/'+c[1]+'</b><span>tasks done</span></div>'+
+        '<div class="groups">'+g.map(groupHTML).join('')+'</div></article>';
+    });
+    document.getElementById('cases').innerHTML=html;
+    var prog=p.sys['Program-Level Tasks'];
+    if(prog){var pc=count(prog); prog[0].name='Program-level tasks'; document.getElementById('program').innerHTML=prog.map(groupHTML).join('');}
+    document.getElementById('overall').textContent=all[0]+' of '+all[1]+' system tasks';
+    if(p.rev) document.getElementById('rev').textContent=p.rev;
+  }
+
+  var fb=parse(document.getElementById('fallback').textContent); render(fb);
+  fetch('https://raw.githubusercontent.com/'+REPO+'/main/STATUS.md',{cache:'no-store'})
+    .then(function(r){if(!r.ok) throw 0; return r.text();})
+    .then(function(t){render(parse(t)); return fetch('https://api.github.com/repos/'+REPO+'/commits?path=STATUS.md&per_page=1');})
+    .then(function(r){return r&&r.ok?r.json():null;})
+    .then(function(j){
+      var s=document.getElementById('source');
+      if(j&&j[0]){var d=new Date(j[0].commit.committer.date);
+        s.textContent='Status read live from STATUS.md in the repository, last updated '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.';}
+      else s.textContent='Status read live from STATUS.md in the repository.';
+    })
+    .catch(function(){document.getElementById('source').textContent='GitHub could not be reached, so this shows the status as of the last site update.';});
+})();
+</script>
+</body>
+</html>
