@@ -172,9 +172,13 @@ footer p{margin:.25rem 0}
 - [ ] Audio routing
 - [ ] PTT integration
 ### Power
-- [ ] Power input architecture
+- [x] Power input architecture — XT60, 12.5–18.25 V from VOLT-IX, internal step-down to 5 V
 - [ ] Protection
-- [ ] DC distribution
+- [ ] DC distribution — step-down module, 5 V / 10 A target
+- [x] Pi power board — Geekworm X735 V3.0
+- [x] Backup supply selection — UPS board L1-M-3P-D, 2 × 18650
+- [ ] Backup supply switchover test
+- [ ] Shutdown on power loss — script written, not tested on hardware
 - [ ] SERAPH-IX ↔ VOLT-IX interface
 ### Mechanical
 - [x] Pelican IM2300 selected
@@ -187,24 +191,25 @@ footer p{margin:.25rem 0}
 # VOLT-IX
 ### Energy Storage
 - [x] LiFePO4 chemistry selected
-- [ ] Cell selection
-- [ ] Cell arrangement
-- [ ] Capacity calculation
+- [x] Cell selection — EVE LF50K, 3.2 V, 50 Ah
+- [x] Cell arrangement — 5S1P, 16 V nominal
+- [x] Capacity calculation — 800 Wh nominal
 ### Battery Management
-- [ ] 4S BMS selection
+- [x] BMS selection — JK B1A8S10PR (4S–8S), to be configured for 5S
 - [ ] Cell protection
 - [ ] Balancing
 - [ ] Over-current protection
 - [ ] Temperature monitoring
 ### Charging
-- [ ] Charger architecture
+- [ ] Charger architecture — HOTA T8 Ultra ordered; 5S LiFe profile to be validated
 - [ ] Charging connector
 - [ ] Charge protection
 - [ ] Charge-state indication
 ### Power Distribution
-- [ ] Main output connector
+- [x] Main output connector — one XT60, pack voltage
 - [ ] Fuse / protection architecture
-- [ ] DC output stage
+- [ ] DC output stage — fused pack voltage to SERAPH-IX or PD module, one at a time
+- [ ] USB-C PD module, fed over XT60 — candidate: Coolgear CG-PD110DS-PCBA (65 W + 45 W)
 - [ ] SERAPH-IX interface
 ### Mechanical
 - [x] Pelican 1300 selected
@@ -234,7 +239,7 @@ footer p{margin:.25rem 0}
 (function(){
   var REPO='Daniel-Danko/HELLFIRE';
   var ROLES={'SERAPH-IX':['RF, computing and communications','Pelican IM2300 case, Raspberry Pi 4B, HackRF One'],
-             'VOLT-IX':['Independent power','Pelican 1300 case, LiFePO4 cells in 4S']};
+             'VOLT-IX':['Independent power','Pelican 1300 case, LiFePO4 cells in 5S, 800 Wh']};
 
   function parse(md){
     var sys={}, order=[], cur=null, grp=null, rev=null;
