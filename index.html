@@ -150,14 +150,17 @@ footer p{margin:.25rem 0}
 - [ ] Network configuration
 ### RF / SDR
 - [x] HackRF One selected
+- [ ] APRS receiver — RTL-SDR Blog V4 proposed
+- [ ] Two-way RoIP — handheld radio with USB audio and PTT interface
+- [ ] Receiver protection during transmit
 - [ ] RF architecture finalized
 - [ ] Antenna architecture
 - [ ] RF front-end
 - [ ] Filtering
 - [ ] RF measurement and validation
 ### Operator Interface
-- [ ] Display
-- [ ] Keyboard
+- [x] Display — in hand, model to be added
+- [x] Keyboard — in hand, with integrated touchpad
 - [ ] PTT control
 - [ ] Volume control
 - [ ] Rotary encoder
@@ -169,9 +172,11 @@ footer p{margin:.25rem 0}
 - [ ] Audio routing
 - [ ] PTT integration
 ### Power
-- [x] Power input architecture — XT60, 12.5–18.25 V from VOLT-IX, internal step-down to 5 V
-- [ ] Protection
-- [ ] DC distribution — step-down module, 5 V / 10 A target
+- [x] Power input architecture — 5 V mains supply on grid, VOLT-IX over XT60 off grid
+- [x] Power management module — custom, built, not yet tested
+- [ ] Protection — input fuse and 5 V overvoltage built; reverse polarity open
+- [ ] DC distribution — 5 V / 10 A step-down for VOLT-IX input
+- [ ] Source selection — ideal diode on each 5 V source
 - [x] Pi power board — Geekworm X735 V3.0
 - [x] Backup supply selection — UPS board L1-M-3P-D, 2 × 18650
 - [ ] Backup supply switchover test
@@ -192,16 +197,18 @@ footer p{margin:.25rem 0}
 - [x] Cell arrangement — 5S1P, 16 V nominal
 - [x] Capacity calculation — 800 Wh nominal
 ### Battery Management
-- [x] BMS selection — JK B1A8S10PR (4S–8S), to be configured for 5S
-- [ ] Cell protection
-- [ ] Balancing
-- [ ] Over-current protection
-- [ ] Temperature monitoring
+- [x] BMS selection — JK B1A8S10PR (4S–8S), 5S pack
+- [x] Cell protection
+- [x] Balancing
+- [x] Over-current protection
+- [x] Temperature monitoring
+- [ ] Wired data link to SERAPH-IX — isolated RS485
+- [ ] Own battery monitor to replace the JK app
 ### Charging
-- [ ] Charger architecture — HOTA T8 Ultra ordered; 5S LiFe profile to be validated
-- [ ] Charging connector
-- [ ] Charge protection
-- [ ] Charge-state indication
+- [x] Charger architecture — HOTA T8 Ultra
+- [x] Charging connector — same XT60 as the output
+- [x] Charge protection
+- [x] Charge-state indication
 ### Power Distribution
 - [x] Main output connector — one XT60, pack voltage
 - [ ] Fuse / protection architecture
@@ -210,9 +217,9 @@ footer p{margin:.25rem 0}
 - [ ] SERAPH-IX interface
 ### Mechanical
 - [x] Pelican 1300 selected
-- [ ] Cell mounting
+- [x] Cell mounting — 3D-printed cell holder
 - [ ] BMS mounting
-- [ ] Internal wiring
+- [x] Internal wiring — nickel-plated copper busbars; BMS still to be connected
 - [ ] Service access
 - [ ] Final enclosure layout
 # Program-Level Tasks
