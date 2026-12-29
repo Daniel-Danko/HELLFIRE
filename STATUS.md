@@ -30,6 +30,9 @@ interconnected hardware and software systems.
 
 ### RF / SDR
 - [x] HackRF One selected
+- [ ] APRS receiver — RTL-SDR Blog V4 proposed
+- [ ] Two-way RoIP — handheld radio with USB audio and PTT interface
+- [ ] Receiver protection during transmit
 - [ ] RF architecture finalized
 - [ ] Antenna architecture
 - [ ] RF front-end
@@ -52,10 +55,11 @@ interconnected hardware and software systems.
 - [ ] PTT integration
 
 ### Power
-- [x] Power input architecture — XT60, 12.5–18.25 V from VOLT-IX, internal step-down to 5 V
+- [x] Power input architecture — 5 V mains supply on grid, VOLT-IX over XT60 off grid
 - [x] Power management module — custom, built, not yet tested
 - [ ] Protection — input fuse and 5 V overvoltage built; reverse polarity open
-- [ ] DC distribution — step-down module, 5 V / 10 A target
+- [ ] DC distribution — 5 V / 10 A step-down for VOLT-IX input
+- [ ] Source selection — ideal diode on each 5 V source
 - [x] Pi power board — Geekworm X735 V3.0
 - [x] Backup supply selection — UPS board L1-M-3P-D, 2 × 18650
 - [ ] Backup supply switchover test
