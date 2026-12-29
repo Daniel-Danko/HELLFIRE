@@ -40,8 +40,8 @@ interconnected hardware and software systems.
 - [ ] RF measurement and validation
 
 ### Operator Interface
-- [ ] Display
-- [ ] Keyboard
+- [x] Display — in hand, model to be added
+- [x] Keyboard — in hand, with integrated touchpad
 - [ ] PTT control
 - [ ] Volume control
 - [ ] Rotary encoder
@@ -113,9 +113,9 @@ Designed, waiting for the BMS. Ticked items are design decisions, not yet built 
 
 ### Mechanical
 - [x] Pelican 1300 selected
-- [ ] Cell mounting
+- [x] Cell mounting — 3D-printed cell holder
 - [ ] BMS mounting
-- [ ] Internal wiring
+- [x] Internal wiring — nickel-plated copper busbars; BMS still to be connected
 - [ ] Service access
 - [ ] Final enclosure layout
 

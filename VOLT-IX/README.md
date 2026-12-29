@@ -2,7 +2,7 @@
 
 Portable LiFePO4 power unit for SERAPH-IX. It also charges laptops, phones and other USB-C equipment through a PD module.
 
-**Status:** Development, R0. Battery management and charging are designed. The BMS is on order, so nothing has been tested yet.
+**Status:** Development, R0. The cells are mounted and the internal wiring is done. The BMS is on order, so nothing has been tested yet.
 
 ## Battery pack
 
@@ -21,6 +21,8 @@ This replaces the earlier 4S1P baseline (12.8 V, 640 Wh).
 | Function | Part | State |
 |---|---|---|
 | BMS | JK B1A8S10PR, 4S–8S, 100 A class, 1 A active balancing, RS485 | On order |
+| Cell connections | Nickel-plated copper busbars | Installed |
+| Cell holder | 3D-printed | Installed |
 | Charger | HOTA T8 Ultra | Selected |
 | USB-C PD module, fed over XT60 | Coolgear CG-PD110DS-PCBA, 65 W + 45 W | Candidate |
 | Output connector | 1 × XT60, pack voltage, 12.5–18.25 V | Selected; fuse open |
@@ -56,6 +58,8 @@ The BMS also has Bluetooth. Whether it can be switched off on this model is stil
 
 ## Open items
 
+- Connect the BMS and check every sense wire voltage before plugging it in
+- Record the busbar cross-section, terminal torque and holder material
 - Confirm the RS485 port, pinout and protocol on the delivered BMS
 - Find out how to switch off or shield the BMS Bluetooth
 - Write a battery monitor to replace the JK app

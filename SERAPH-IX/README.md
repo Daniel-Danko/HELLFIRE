@@ -14,6 +14,8 @@ RF, computing and communications platform. It scans and receives radio signals, 
 | RoIP radio | 5 W dual-band handheld, 2 m / 70 cm, own battery | Proposed; model open |
 | RoIP interface | USB audio and PTT adapter, CM119 type | Proposed; model open |
 | Receiver protection | Coax relay switched by PTT, plus limiter | Proposed |
+| Display | Model to be added | In hand |
+| Keyboard | With integrated touchpad | In hand |
 | Pi power board | Geekworm X735 V3.0 | Selected |
 | Backup supply | UPS board L1-M-3P-D, 2 × 18650 in parallel | Bought; confirm it is the 5 V version |
 | Power management module | Custom, with input fuse and 5 V overvoltage protection | Built, not tested |
@@ -111,4 +113,5 @@ For a manual shutdown use `x735off`. The normal Linux command leaves the X735 po
 - Test the switchover under full load; `vcgencmd get_throttled` should return `0x0`
 - Shielding and filtering of the switching converters
 - FM broadcast filter (88–108 MHz), band filters and dual-band 2 m / 70 cm antenna
-- Display, controls and audio
+- Display power and connection, once the model is recorded
+- Controls and audio
