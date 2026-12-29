@@ -45,7 +45,7 @@ VOLT-IX ─XT60, 12.5–18.25 V─► step-down ──► ideal diode ─┘
          └─► UPS board (2 × 18650), 5 V, 3 A maximum
                  └─► X735 V3.0, USB-C input
                          └─► Raspberry Pi 4B
-                                 └─USB─► HackRF One, RTL-SDR, RoIP interface
+                                 └─USB─► HackRF One, RTL-SDR, RoIP interface, VOLT-IX data
 ```
 
 When the mains supply is switched off, the UPS board keeps the Pi and its USB devices running until VOLT-IX is connected. Estimated backup time is over 1.5 hours at 10 W.
@@ -60,6 +60,17 @@ When the mains supply is switched off, the UPS board keeps the Pi and its USB de
 - The X735 needs 4.75–5.25 V at its USB-C input under full load.
 - Never fit an XT60 to the 5 V mains supply. XT60 is reserved for VOLT-IX pack voltage.
 - Never join the two 5 V sources directly. Each one needs its own ideal diode.
+
+## Data link to VOLT-IX
+
+The Pi reads the VOLT-IX battery state over RS485, through a galvanically isolated USB adapter. See the [VOLT-IX README](../VOLT-IX/README.md#data-link-to-seraph-ix) for the wiring.
+
+To keep the Pi's own radios off, add these lines to `/boot/firmware/config.txt`. RoIP then uses Ethernet.
+
+```text
+dtoverlay=disable-wifi
+dtoverlay=disable-bt
+```
 
 ## GPIO use
 

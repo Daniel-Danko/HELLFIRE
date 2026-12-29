@@ -86,16 +86,18 @@ interconnected hardware and software systems.
 - [x] Capacity calculation — 800 Wh nominal
 
 ### Battery Management
-Built, not yet tested.
+Designed, BMS on order. Ticked items are design decisions, not yet built or tested.
 
 - [x] BMS selection — JK B1A8S10PR (4S–8S), 5S pack
 - [x] Cell protection
 - [x] Balancing
 - [x] Over-current protection
 - [x] Temperature monitoring
+- [ ] Wired data link to SERAPH-IX — isolated RS485
+- [ ] Own battery monitor to replace the JK app
 
 ### Charging
-Built, not yet tested.
+Designed, waiting for the BMS. Ticked items are design decisions, not yet built or tested.
 
 - [x] Charger architecture — HOTA T8 Ultra
 - [x] Charging connector — same XT60 as the output

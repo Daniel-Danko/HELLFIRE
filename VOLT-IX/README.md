@@ -2,7 +2,7 @@
 
 Portable LiFePO4 power unit for SERAPH-IX. It also charges laptops, phones and other USB-C equipment through a PD module.
 
-**Status:** Development, R0. Battery management and charging are built. Nothing has been tested yet.
+**Status:** Development, R0. Battery management and charging are designed. The BMS is on order, so nothing has been tested yet.
 
 ## Battery pack
 
@@ -20,7 +20,7 @@ This replaces the earlier 4S1P baseline (12.8 V, 640 Wh).
 
 | Function | Part | State |
 |---|---|---|
-| BMS | JK B1A8S10PR, 4S–8S, 100 A class, 1 A active balancing | Selected |
+| BMS | JK B1A8S10PR, 4S–8S, 100 A class, 1 A active balancing, RS485 | On order |
 | Charger | HOTA T8 Ultra | Selected |
 | USB-C PD module, fed over XT60 | Coolgear CG-PD110DS-PCBA, 65 W + 45 W | Candidate |
 | Output connector | 1 × XT60, pack voltage, 12.5–18.25 V | Selected; fuse open |
@@ -37,8 +37,28 @@ VOLT-IX has one XT60 output. It feeds either the PD module or SERAPH-IX, one at 
 
 SERAPH-IX makes its own 5 V rail (10 A target) with an internal step-down module. VOLT-IX has no 5 V output for SERAPH-IX.
 
+## Data link to SERAPH-IX
+
+SERAPH-IX reads the battery state over a cable, so no wireless link is needed in use.
+
+```text
+BMS RS485 ─► 4-pin connector ─► shielded twisted pair ─► isolated USB-RS485 adapter ─► Raspberry Pi
+```
+
+- BMS connector P7: A on pin 3, B on pin 4, according to the JK-B1A8S-10P specification. Confirm this on the delivered board.
+- The case connector is separate from the XT60 and carries A, B, signal ground and shield.
+- The adapter must be galvanically isolated. The BMS disconnects the negative side of the pack, and a non-isolated data ground would bypass it.
+- Fit a small fuse in the signal ground inside VOLT-IX.
+- Fallback: the BMS UART port with an RS485 converter. Never connect pin 4 of that port, which carries close to pack voltage.
+- The link is read-only at first. Protection stays in the BMS and does not depend on SERAPH-IX.
+
+The BMS also has Bluetooth. Whether it can be switched off on this model is still open.
+
 ## Open items
 
+- Confirm the RS485 port, pinout and protocol on the delivered BMS
+- Find out how to switch off or shield the BMS Bluetooth
+- Write a battery monitor to replace the JK app
 - Check the BMS settings: 5S LiFePO4, with limits from the datasheet of the delivered cells
 - Test the BMS cut-offs: low voltage, over-current and temperature
 - Test a full charge with the 5S LiFePO4 profile, ending at 18.25 V or below
